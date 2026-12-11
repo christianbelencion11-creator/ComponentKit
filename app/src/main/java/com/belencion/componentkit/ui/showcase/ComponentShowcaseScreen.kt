@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.belencion.componentkit.ui.components.KitButton
 import com.belencion.componentkit.ui.components.KitButtonStyle
 import com.belencion.componentkit.ui.components.KitCard
+import com.belencion.componentkit.ui.components.KitSegmentedToggle
 import com.belencion.componentkit.ui.components.KitTextField
 import com.belencion.componentkit.ui.components.Status
 import com.belencion.componentkit.ui.components.StatusChip
@@ -32,9 +33,11 @@ fun ComponentShowcaseScreen(
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val priorities = listOf("Low", "Normal", "High")
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var priorityIndex by rememberSaveable { mutableStateOf(1) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -66,6 +69,11 @@ fun ComponentShowcaseScreen(
                 label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
             )
+            KitSegmentedToggle(
+                options = priorities,
+                selectedIndex = priorityIndex,
+                onSelect = { priorityIndex = it }
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton(
                     text = "Next status",
@@ -75,7 +83,10 @@ fun ComponentShowcaseScreen(
                 )
                 KitButton(
                     text = "Reset",
-                    onClick = { status = Status.Pending },
+                    onClick = {
+                        status = Status.Pending
+                        priorityIndex = 1
+                    },
                     style = KitButtonStyle.Outlined
                 )
             }
@@ -87,7 +98,7 @@ fun ComponentShowcaseScreen(
                 trailing = { StatusChip(status) }
             ) {
                 Text(
-                    text = "Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme."
+                    text = "Hello, ${name.ifBlank { "student" }}! Priority: ${priorities[priorityIndex]}. This card reads only from MaterialTheme."
                 )
             }
         }

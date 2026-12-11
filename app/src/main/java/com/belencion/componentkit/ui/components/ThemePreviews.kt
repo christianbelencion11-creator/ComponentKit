@@ -111,3 +111,18 @@ private fun KitCardPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitSegmentedTogglePreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSegmentedToggle(
+                options = listOf("Low", "Normal", "High"),
+                selectedIndex = 1,
+                onSelect = {},
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
